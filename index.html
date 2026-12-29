@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FDE Container Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <h2>Cloud Binary</h2>
+            <p class="brand-subtitle">FDE Cloud Console</p>
+
+            <nav>
+                <a class="active" href="#">Dashboard</a>
+                <a href="#containers">Containers</a>
+                <a href="#images">ECR Images</a>
+                <a href="#services">Services</a>
+            </nav>
+
+            <div class="sidebar-footer">FDE Training Lab</div>
+        </aside>
+
+        <main class="main">
+            <header>
+                <div>
+                    <h1>Container Dashboard</h1>
+                    <p>Manage your cloud workloads</p>
+                </div>
+                <span class="environment">PREPROD</span>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>Total Containers</span>
+                    <h2 id="totalContainers">12</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Running</span>
+                    <h2 id="runningContainers">8</h2>
+                </div>
+                <div class="stat-card">
+                    <span>ECR Images</span>
+                    <h2 id="totalImages">3</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Active Services</span>
+                    <h2 id="activeServices">2</h2>
+                </div>
+            </section>
+
+            <section class="panel" id="containers">
+                <div class="section-heading">
+                    <h2>Container Workloads</h2>
+                    <button id="refreshBtn">Refresh</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Platform</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="containerTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="images">
+                <h2>Container Images</h2>
+                <div id="imageList"></div>
+            </section>
+
+            <section class="panel" id="services">
+                <h2>Deployment Actions</h2>
+
+                <div class="actions">
+                    <button class="primary" id="deployEcs">
+                        Deploy using ECS
+                    </button>
+                    <button class="secondary" id="deployEks">
+                        Deploy using EKS
+                    </button>
+                    <button class="secondary" id="buildImage">
+                        Build Docker Image
+                    </button>
+                </div>
+
+                <div id="message" class="message">
+                    Ready to manage your containers.
+                </div>
+            </section>
+
+            <footer>
+                Cloud Binary | Forward Deployed Engineer Training
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
